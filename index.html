@@ -1,9 +1,34 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Slag — Legal Documents / Правовые документы</title>
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var doc = (params.get("doc") || "").trim().toLowerCase();
+  if (doc !== "privacy" && doc !== "terms") return;
+  function isRu(tag) {
+    var p = (tag || "").trim().toLowerCase().split(/[-_]/)[0];
+    return p === "ru" || p === "be" || p === "kk" || p === "uk";
+  }
+  var lang = (params.get("lang") || "").trim();
+  var targetEn = true;
+  if (lang) {
+    targetEn = !isRu(lang);
+  } else {
+    var nav = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""]);
+    for (var i = 0; i < nav.length; i++) {
+      if ((nav[i] || "").trim()) {
+        targetEn = !isRu(nav[i]);
+        break;
+      }
+    }
+  }
+  window.location.replace("./" + doc + (targetEn ? "-en/" : "/"));
+})();
+</script>
 <style>
   body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f1520; color: #e6edf5; line-height: 1.6; }
   main { max-width: 720px; margin: 40px auto; padding: 28px 24px; background: #161f2e; border: 1px solid #26344b; border-radius: 12px; }
@@ -17,19 +42,19 @@
 </head>
 <body>
 <main>
-  <h1>Slag — Правовые документы / Legal</h1>
-  <p class="meta">Официальные документы игры Slag (<code>com.ransy.slag</code>). Official legal documents for Slag.</p>
-  <h2>Русский</h2>
-  <ul>
-    <li><a href="./privacy/">Политика конфиденциальности (152-ФЗ)</a></li>
-    <li><a href="./terms/">Пользовательское соглашение и правила игры (12+)</a></li>
-  </ul>
+  <h1>Slag — Legal / Правовые документы</h1>
+  <p class="meta">Official legal documents for Slag (<code>com.ransy.slag</code>). Официальные документы игры Slag.</p>
   <h2>English</h2>
   <ul>
     <li><a href="./privacy-en/">Privacy Policy</a></li>
     <li><a href="./terms-en/">Terms of Service and Game Rules (12+)</a></li>
   </ul>
-  <p class="meta" style="margin-top:24px;">Контакт / Contact: <a href="mailto:Razne1@yandex.ru">Razne1@yandex.ru</a></p>
+  <h2>Русский</h2>
+  <ul>
+    <li><a href="./privacy/">Политика конфиденциальности (152-ФЗ)</a></li>
+    <li><a href="./terms/">Пользовательское соглашение и правила игры (12+)</a></li>
+  </ul>
+  <p class="meta" style="margin-top:24px;">Contact / Контакт: <a href="mailto:Razne1@yandex.ru">Razne1@yandex.ru</a></p>
 </main>
 </body>
 </html>
