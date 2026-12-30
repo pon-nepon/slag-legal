@@ -28,7 +28,7 @@
   </nav>
 </div>
 <h1>Slag Privacy Policy</h1>
-<p class="meta">Effective date: December 28, 2026. Prepared in accordance with Federal Law of the Russian Federation No. 152-FZ "On Personal Data" (27.07.2006).</p>
+<p class="meta">Effective date: December 30, 2026. Prepared in accordance with Federal Law of the Russian Federation No. 152-FZ "On Personal Data" (27.07.2006).</p>
 <h2>1. Data Operator</h2>
 <p>The operator of personal data for the game <strong>Slag</strong> is the individual <strong>Гарамзин Егор Алексеевич</strong> (the "Operator").</p>
 <h2>2. What Data Is Processed</h2>
@@ -42,7 +42,7 @@
   <li><strong>Product and gameplay analytics (Android):</strong> launches, session duration, selected game modes, tutorial progress, anonymized in-game actions (buildings constructed, units recruited, diplomacy/trade usage, UI navigation, repeated action errors), ad revenue events, and crash/ANR diagnostics. Geolocation tracking is disabled.</li>
   <li>Network protection data: IP address and request headers are processed briefly in server memory solely to prevent flooding, DDoS attacks, and report spam, and are not stored in the database.</li>
 </ul>
-<p>The app <strong>does not request or collect</strong> geolocation, contacts, device files, camera, or microphone.</p>
+<p>The app uses only standard network permissions (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>) and <strong>does not request or collect</strong> geolocation, contacts, device files/storage, camera, microphone, SMS, or call logs.</p>
 <h2>3. Technical Cookie and Local Storage</h2>
 <ul>
   <li>When linking VK ID or Yandex ID, a single technical cookie with <code>HttpOnly; SameSite=Lax</code> (<code>slag_oauth_link_state</code>, 5-minute TTL) is used strictly for CSRF protection. Our game server does not set advertising or tracking cookies.</li>
@@ -50,25 +50,35 @@
 </ul>
 <h2>4. Purposes and Legal Basis</h2>
 <p>Data is processed on the basis of user consent (Articles 6 and 9 of Federal Law No. 152-FZ) confirmed before entering the game, solely for authentication, saving progress and rating, running multiplayer matches, product analytics and UX improvement, diagnosing crashes and technical issues, moderating user-generated content, and showing in-game ads.</p>
-<h2>5. Third Parties, Analytics, Advertising SDKs, RF Localization and Storage</h2>
-<p>Personal data is never sold. When signing in with VK ID, Yandex ID, or Yandex Games, authentication occurs on that provider's side and transfers only a minimal technical ID and display name. For product analytics, crash/ANR diagnostics, in-game ads (interstitial ads after matches and optional rewarded ads), and platform services, the game integrates <strong>AppMetrica (Yandex)</strong>, <strong>Yandex Mobile Ads (РСЯ)</strong>, and the <strong>Яндекс Игры</strong> SDK. These services may process install referrers, anonymized app/advertising identifiers, device model, OS version, app version, language, screen parameters, IP address, session and gameplay events, and crash/ANR reports (with geolocation tracking disabled) in accordance with <a href="https://yandex.ru/legal/confidential/">Yandex Privacy Policy</a>.</p>
+<h2>5. Third-Party SDKs, Advertising Mediation, RF Localization and Storage</h2>
+<p>Personal data is never sold. On Android, analytics and advertising SDKs are initialized <strong>only after explicit user consent</strong> confirmed in the in-app consent dialog. Below is the full list of integrated third-party SDKs and services:</p>
+<ul>
+  <li><strong>AppMetrica (Yandex):</strong> product analytics, anonymized gameplay/UI telemetry, ad revenue events, and crash/ANR diagnostics (geolocation tracking is disabled). May process install referrers, anonymized app/device identifiers, device model, OS and app version, language, screen parameters, IP address, and session events. Privacy Policy: <a href="https://yandex.ru/legal/confidential/">https://yandex.ru/legal/confidential/</a>.</li>
+  <li><strong>Yandex Mobile Ads (РСЯ):</strong> primary advertising SDK and mobile mediation used to show interstitial ads after matches and optional rewarded ads (geolocation tracking is disabled). May process advertising/app identifiers, device model, OS and app version, language, screen parameters, IP address, and ad request/impression events. Privacy Policy: <a href="https://yandex.ru/legal/confidential/">https://yandex.ru/legal/confidential/</a>.</li>
+  <li><strong>VK Ads / VK Реклама (ex. myTarget):</strong> mediated advertising network integrated via the official Yandex Mobile Ads mediation adapter (<code>mobileads-mytarget</code>) for ad delivery, real-time bidding, frequency control, and anti-fraud (geolocation tracking is disabled). May process advertising/app identifiers, device model, OS and app version, language, screen parameters, IP address, and ad request/impression events. Privacy Policy: <a href="https://help.mail.ru/legal/terms/adsvk/euprivacy">https://help.mail.ru/legal/terms/adsvk/euprivacy</a>.</li>
+  <li><strong>VK ID, Yandex ID, and Яндекс Игры (Yandex Games):</strong> optional sign-in providers (and web platform SDK on Yandex Games). Authentication runs on the provider's side and transfers only a minimal technical identifier and display name. Privacy Policies: <a href="https://id.vk.com/privacy">VK ID</a> and <a href="https://yandex.ru/legal/confidential/">Yandex</a>.</li>
+</ul>
 <p><strong>Data localization (152-FZ Art. 18(5)):</strong> the primary database and game server storing personal data of Russian Federation citizens are located <strong>on the territory of the Russian Federation</strong>. The primary endpoint operates via Russian infrastructure; an optional reserve proxy/CDN tunnel (Cloudflare) may be used strictly for failover availability if the primary Russian endpoint is temporarily unreachable. To ensure prompt moderation, technical report alerts (player nickname, reason, and short comment — without IP addresses or authentication secrets) may be delivered to the Operator's administrative moderation channel solely for reviewing player reports.</p>
-<h2>6. Retention Periods, Match Logs and Cleanup</h2>
+<h2>6. Retention Periods, Data Security and Cleanup</h2>
 <ul>
   <li>Account data, match history, and clan membership/join requests/war history are retained until the account or clan is deleted (match history references are anonymized upon account deletion). Active or historical sanction records store only the reason and expiration and are deleted together with the account.</li>
   <li><strong>Clan messages:</strong> up to the latest messages per clan; when a user deletes their account, their clan messages are anonymized (<code>"Deleted player"</code> / <code>"[Message deleted]"</code>).</li>
   <li><strong>Match logs and report snapshots:</strong> stored on the server with automatic rotation and deleted after 14 days (or earlier when directory size limits of 100 MB / 500 files per category are reached).</li>
   <li><strong>Saved match snapshots &amp; anonymized purchases:</strong> host snapshots are deleted with the account; platform purchase records (if any) are anonymized (<code>user_id = 0</code>) solely for accounting/audit integrity.</li>
   <li>Inactive guest accounts with zero played matches are automatically removed after 30 days of inactivity.</li>
+  <li><strong>Data security:</strong> network traffic is encrypted in transit using HTTPS/TLS and WSS, the session token is stored in the app's protected local storage, and server/database access is restricted to the Operator.</li>
 </ul>
-<h2>7. User Rights and Account Deletion</h2>
+<h2>7. User Rights, Ad Controls and Account Deletion</h2>
 <ul>
   <li>You may request access to, correction of, or deletion of your data, and withdraw consent at any time.</li>
   <li><strong>Self-service deletion:</strong> you can permanently delete your account at any time inside the app in <strong>Profile &rarr; Delete account</strong> (confirming the dialog sends <code>DELETE /api/account</code>). Your account, linked sign-in providers (VK ID, Yandex ID, Yandex Games), active transfer codes, ad reward logs, and ban records are deleted immediately, while references in shared match history and reports are anonymized (<strong>"Deleted player"</strong>).</li>
+  <li><strong>Advertising opt-out:</strong> you can reset or delete your Advertising ID and limit ad personalization at any time in your Android device settings.</li>
   <li>Email requests are reviewed by the Operator within 10 business days.</li>
 </ul>
-<h2>8. Contact</h2>
-<p>For any questions regarding personal data processing or deletion: <a href="mailto:Razne1@yandex.ru">Razne1@yandex.ru</a>.</p>
+<h2>8. Children's Privacy</h2>
+<p>The game carries a <strong>12+</strong> age rating and is not directed at children under 13 (or the minimum age of digital consent under applicable local law). The Operator does not knowingly collect personal data from children under 13 without verifiable parental or legal guardian consent. Minors may use the game only with the consent of their parents or legal guardians. If you are a parent or guardian and believe your child has provided personal data without your consent, please use <strong>Profile &rarr; Delete account</strong> in the app or email <a href="mailto:Razne1@yandex.ru">Razne1@yandex.ru</a> for prompt deletion.</p>
+<h2>9. Policy Updates and Contact</h2>
+<p>The Operator may update this Privacy Policy when game features or integrated SDKs change by publishing a new effective date at this URL and inside the app. For any questions regarding personal data processing or deletion: <a href="mailto:Razne1@yandex.ru">Razne1@yandex.ru</a>.</p>
 <hr style="border:0;border-top:1px solid #26344b;margin:28px 0 14px;"/><p class="meta"><a href="../">← All Slag legal documents</a></p>
 </main>
 
